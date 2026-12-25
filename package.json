@@ -1,0 +1,19 @@
+{
+  "name": "ops-reconcile",
+  "version": "0.1.0",
+  "description": "Offline CSV reconciliation by reference and currency with exact arithmetic and ambiguity reporting",
+  "type": "module",
+  "main": "./reconcile.mjs",
+  "exports": "./reconcile.mjs",
+  "bin": {
+    "ops-reconcile": "./ops-reconcile.mjs"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "private": true,
+  "license": "MIT"
+}

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Offline-first CSV reconciliation with exact decimal comparison and explicit duplicate handling.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>OpsReconcile • Local CSV reconciliation</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="./"><span class="symbol" aria-hidden="true">↔</span> OpsReconcile</a><span class="pill">Local-only • No data upload</span></header>
+<main>
+<section class="hero"><div><p class="eyebrow">OPEN SOURCE / v0.1.0</p><h1>Know what matches.<br><span>Find what doesn't.</span></h1><p>Compare expected and actual ledger records by reference and currency. Surface discrepancies without guessing, grouping unrelated currencies, or exposing your files to a server.</p></div><div class="note"><span class="eyebrow">A safer workflow</span><strong>Exact decimal math.<br>Explicit ambiguous records.<br>No external services.</strong><p>Review each exception before acting on your ledger.</p></div></section>
+<section class="workbench" aria-labelledby="inputs-title"><div class="section-head"><div><p class="eyebrow">Input</p><h2 id="inputs-title">Two ledgers, one comparison</h2></div><button id="load" type="button" class="secondary">Load fictional example</button></div><p class="muted">Required columns: <code>reference,currency,amount</code>. Fixed two-decimal precision. Never paste confidential records into a shared computer.</p>
+<div class="input-grid"><label class="field"><span>Expected ledger</span><small>What should have been posted</small><input id="expected-file" type="file" accept=".csv,text/csv"><textarea id="expected" rows="8" spellcheck="false" placeholder="reference,currency,amount"></textarea></label><label class="field"><span>Actual ledger</span><small>What was posted</small><input id="actual-file" type="file" accept=".csv,text/csv"><textarea id="actual" rows="8" spellcheck="false" placeholder="reference,currency,amount"></textarea></label></div>
+<div class="actions"><button id="run" type="button" class="primary">Compare ledgers</button><button id="clear" type="button" class="secondary">Clear files</button><span id="message" role="status" aria-live="polite"></span></div></section>
+<section id="result" hidden aria-labelledby="results-title"><div class="section-head"><div><p class="eyebrow">Results</p><h2 id="results-title">Reconciliation report</h2></div><button id="export" type="button" class="secondary">Download CSV</button></div><div id="stats" class="stats"></div><div class="tables"><h3>Currency totals</h3><p class="muted">Ambiguous groups are excluded; no exchange-rate conversion is applied.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Currency totals, scroll horizontally if needed"><table><thead><tr><th>Currency</th><th>Expected</th><th>Actual</th><th>Difference</th><th>Unresolved</th></tr></thead><tbody id="totals"></tbody></table></div>
+<div class="section-head small"><h3>Reference-level findings</h3><label class="filter">Show <select id="filter"><option value="all">All records</option><option value="exceptions">Exceptions only</option><option value="matched">Matched only</option></select></label></div><div class="table-wrap" tabindex="0" role="region" aria-label="Reference findings, scroll horizontally if needed"><table><thead><tr><th>Reference</th><th>Currency</th><th>Status</th><th>Expected</th><th>Actual</th><th>Δ Actual − Expected</th><th>Rows E/A</th></tr></thead><tbody id="rows"></tbody></table></div><p class="muted" id="limit"></p></div></section>
+<section class="explain"><h2>What this checks</h2><div class="explain-grid"><article><strong>Missing entries</strong><p>Records present in one ledger but absent in the other.</p></article><article><strong>Amount mismatches</strong><p>Decimal differences without binary floating-point artifacts.</p></article><article><strong>Duplicates</strong><p>Multiple records sharing the same reference and currency need human review.</p></article></div><p class="muted">This tool compares supplied records; it does not verify bank payments, accounting compliance, or transaction authenticity.</p></section>
+</main><footer>OpsReconcile • MIT-licensed • Fictional demo data only • No analytics or external assets</footer>
+<script type="module" src="app.mjs"></script>
+</body></html>
